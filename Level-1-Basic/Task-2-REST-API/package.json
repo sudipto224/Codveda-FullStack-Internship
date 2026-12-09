@@ -1,0 +1,24 @@
+{
+  "name": "task-2-rest-api",
+  "version": "1.0.0",
+  "description": "Simple REST API for products - Codveda Full-Stack Internship Level 1 Task 2",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.25.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

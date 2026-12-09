@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Product Management</h1>
+      <p class="subtitle">Codveda Internship - Level 1 Task 3</p>
+    </header>
+
+    <div id="message" class="message hidden"></div>
+
+    <section class="add-product-card card">
+      <h2>Add New Product</h2>
+      <form id="addForm">
+        <div class="form-group">
+          <label for="name">Product Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter product name" required />
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Enter description" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="stock">Stock</label>
+            <input type="number" id="stock" name="stock" min="0" placeholder="0" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="addBtn">Add Product</button>
+      </form>
+    </section>
+
+    <section class="products-section card">
+      <div class="section-header">
+        <h2>Product List</h2>
+        <span id="countBadge" class="badge">0 products</span>
+      </div>
+
+      <div id="loader" class="loader">Loading products...</div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <p>No products found. Add your first product above.</p>
+      </div>
+
+      <table id="productsTable" class="product-table hidden">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </section>
+
+    <div id="editModal" class="modal hidden">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Edit Product</h3>
+          <button type="button" class="close-btn" id="closeEdit">&times;</button>
+        </div>
+        <form id="editForm">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label for="editName">Product Name</label>
+            <input type="text" id="editName" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="editDescription">Description</label>
+            <textarea id="editDescription" name="description" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editPrice">Price ($)</label>
+              <input type="number" id="editPrice" name="price" step="0.01" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="editStock">Stock</label>
+              <input type="number" id="editStock" name="stock" min="0" required />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveEdit">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2026 Codveda Full-Stack Internship</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

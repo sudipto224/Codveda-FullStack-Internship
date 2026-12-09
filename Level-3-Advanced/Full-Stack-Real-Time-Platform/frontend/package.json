@@ -1,0 +1,25 @@
+{
+  "name": "codveda-level3-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Level 3 Advanced - Codveda Full-Stack Product Management & Real-Time Notification System Frontend",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.22.0",
+    "socket.io-client": "^4.7.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@vitejs/plugin-react": "^4.3.1",
+    "playwright": "^1.65.2",
+    "vite": "^5.4.1"
+  }
+}
