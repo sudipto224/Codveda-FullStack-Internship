@@ -1,4 +1,5 @@
 const { Sequelize } = require("sequelize");
+const { buildDialectOptions } = require("../config/tls");
 require("dotenv").config({ path: require("path").resolve(__dirname, "../.env") });
 
 async function initDatabase() {
@@ -10,6 +11,7 @@ async function initDatabase() {
       host: process.env.DB_HOST || "127.0.0.1",
       port: parseInt(process.env.DB_PORT, 10) || 3306,
       dialect: "mysql",
+      dialectOptions: buildDialectOptions(),
       logging: false,
     }
   );
