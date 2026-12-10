@@ -31,8 +31,8 @@ async function setupAdmin() {
     console.error("Setup failed:", err.message);
     process.exit(1);
   } finally {
-    await sequelize.close();
+    // Do not close the shared Sequelize connection; the server owns its lifecycle.
   }
 }
 
-setupAdmin();
+module.exports = { setupAdmin };

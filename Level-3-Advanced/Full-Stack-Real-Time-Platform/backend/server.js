@@ -11,6 +11,7 @@ const { initDatabase } = require("./database/init");
 const { sequelize, connectDb } = require("./models");
 const { errorHandler, notFound } = require("./middleware/errorHandler");
 const { initSocket, getIo } = require("./sockets");
+const { setupAdmin } = require("./database/setupAdmin");
 
 const authRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes");
@@ -132,6 +133,11 @@ async function start() {
 
   await sequelize.sync({ alter: false, force: false });
   console.log("Sequelize models synchronized (no destructive changes)");
+
+  // Ensure exactly one administrator account exists (idempotent).
+  // Promotes an existing admin-email user to admin, or creates one if absent.
+  // Password is only set on creation; existing accounts are never modified.
+  await setupAdmin();
 
   const server = app.listen(PORT, () => {
     console.log(`Backend running at http://localhost:${PORT}`);
