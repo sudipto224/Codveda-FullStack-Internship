@@ -30,7 +30,18 @@ export default function Layout({ user, onShowToast }) {
 
   const items = isAdmin ? adminItems : userItems;
 
-  const activeLabel = items.find((i) => location.pathname.startsWith(i.to) && i.to !== "/")?.label || "Dashboard";
+  const isActive = (item) => {
+    if (item.to === "/admin") {
+      return location.pathname === "/admin" || location.pathname === "/admin/";
+    }
+    if (item.to === "/user") {
+      return location.pathname === "/user" || location.pathname === "/user/";
+    }
+    return location.pathname === item.to || location.pathname.startsWith(item.to + "/");
+  };
+
+  const activeItem = items.find(isActive);
+  const activeLabel = activeItem ? activeItem.label : "Dashboard";
 
   return (
     <div className="app">
@@ -42,7 +53,7 @@ export default function Layout({ user, onShowToast }) {
           {items.map((item) => (
             <button
               key={item.to}
-              className={`nav-item ${location.pathname.startsWith(item.to) && item.to !== "/" ? "active" : ""}`}
+              className={`nav-item ${isActive(item) ? "active" : ""}`}
               onClick={() => {
                 navigate(item.to);
                 setSidebarOpen(false);
