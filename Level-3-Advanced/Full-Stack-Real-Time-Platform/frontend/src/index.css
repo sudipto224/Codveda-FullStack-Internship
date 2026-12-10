@@ -61,6 +61,10 @@ input, select, textarea { font-family: inherit; }
 
 .sidebar.hidden { transform: translateX(-100%); }
 
+@media (min-width: 769px) {
+  .sidebar.hidden { transform: translateX(0); }
+}
+
 .sidebar-header {
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--border);
