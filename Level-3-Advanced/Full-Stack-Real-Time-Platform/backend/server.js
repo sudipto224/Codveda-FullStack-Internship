@@ -3,6 +3,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
 const rateLimit = require("express-rate-limit");
+const path = require("path");
 require("dotenv").config();
 
 const config = require("./config");
@@ -110,6 +111,17 @@ app.use("/api/notifications", apiLimiter, notificationRoutes);
 
 // Auth routes (rate limiters already applied above for specific endpoints)
 app.use("/api/auth", authRoutes);
+
+// Serve the Vite production build from the same Express service (production only).
+// Registered after all API and Socket.IO routes so API calls take precedence.
+if (process.env.NODE_ENV === "production") {
+  const distPath = path.join(__dirname, "..", "frontend", "dist");
+  app.use(express.static(distPath));
+  // SPA fallback: serve index.html for any non-API route so React Router works.
+  app.get("*", (_req, res) => {
+    res.sendFile(path.join(distPath, "index.html"));
+  });
+}
 
 app.use(notFound);
 app.use(errorHandler);

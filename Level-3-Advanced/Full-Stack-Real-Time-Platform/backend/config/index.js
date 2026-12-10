@@ -21,8 +21,10 @@ module.exports = {
     refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || "7d",
   },
   cookie: {
+    httpOnly: process.env.COOKIE_HTTP_ONLY !== "false",
     secure: process.env.COOKIE_SECURE === "true",
     sameSite: process.env.COOKIE_SAME_SITE || "Lax",
+    path: process.env.COOKIE_PATH || "/",
     maxAge: 15 * 60 * 1000,
   },
   rateLimit: {

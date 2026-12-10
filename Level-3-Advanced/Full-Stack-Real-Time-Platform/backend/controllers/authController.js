@@ -14,25 +14,26 @@ const generateTokens = (user) => {
 };
 
 const setAuthCookies = (res, accessToken, refreshToken) => {
-  res.cookie("access_token", accessToken, {
-    httpOnly: true,
+  const cookieOptions = {
+    httpOnly: config.cookie.httpOnly,
     secure: config.cookie.secure,
     sameSite: config.cookie.sameSite,
+    path: config.cookie.path,
+  };
+
+  res.cookie("access_token", accessToken, {
+    ...cookieOptions,
     maxAge: config.cookie.maxAge,
-    path: "/",
   });
   res.cookie("refresh_token", refreshToken, {
-    httpOnly: true,
-    secure: config.cookie.secure,
-    sameSite: config.cookie.sameSite,
+    ...cookieOptions,
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: "/",
   });
 };
 
 const clearAuthCookies = (res) => {
-  res.clearCookie("access_token", { path: "/" });
-  res.clearCookie("refresh_token", { path: "/" });
+  res.clearCookie("access_token", { path: config.cookie.path });
+  res.clearCookie("refresh_token", { path: config.cookie.path });
 };
 
 exports.register = async (req, res) => {
@@ -150,12 +151,16 @@ exports.refresh = async (req, res) => {
       { expiresIn: config.jwt.accessExpiresIn }
     );
 
-    res.cookie("access_token", accessToken, {
-      httpOnly: true,
+    const cookieOptions = {
+      httpOnly: config.cookie.httpOnly,
       secure: config.cookie.secure,
       sameSite: config.cookie.sameSite,
+      path: config.cookie.path,
+    };
+
+    res.cookie("access_token", accessToken, {
+      ...cookieOptions,
       maxAge: config.cookie.maxAge,
-      path: "/",
     });
 
     return res.json({

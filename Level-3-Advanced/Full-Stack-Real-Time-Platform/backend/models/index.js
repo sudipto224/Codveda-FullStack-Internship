@@ -1,9 +1,40 @@
+const fs = require("fs");
+const path = require("path");
 const { Sequelize } = require("sequelize");
 const UserModel = require("./User");
 const CategoryModel = require("./Category");
 const ProductModel = require("./Product");
 const NotificationModel = require("./Notification");
 require("dotenv").config({ path: require("path").resolve(__dirname, "../.env") });
+
+// Build Sequelize dialect options. TLS is enabled only when explicitly opted
+// in via DB_SSL_ENABLED=true (intended for remote managed databases such as
+// TiDB Cloud Starter, which require TLS). Local MariaDB keeps working unchanged.
+function buildDialectOptions() {
+  if (process.env.DB_SSL_ENABLED !== "true") {
+    return {};
+  }
+
+  // Trusted certificate validation is mandatory. rejectUnauthorized is always
+  // true; it is never disabled, even for self-signed certificates.
+  const ssl = {
+    rejectUnauthorized: true,
+    minVersion: "TLSv1.2",
+  };
+
+  // The CA certificate may be provided inline (PEM string) or as a path to a
+  // PEM file (e.g. a Render secret file or mounted secret).
+  const caSource = process.env.DB_TLS_CA || "";
+  if (caSource) {
+    try {
+      ssl.ca = fs.existsSync(caSource) ? fs.readFileSync(caSource) : caSource;
+    } catch (err) {
+      throw new Error(`Failed to load TLS CA certificate: ${err.message}`);
+    }
+  }
+
+  return { ssl };
+}
 
 const sequelize = new Sequelize(
   process.env.DB_NAME || "codveda_level3",
@@ -13,6 +44,7 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST || "127.0.0.1",
     port: parseInt(process.env.DB_PORT, 10) || 3306,
     dialect: "mysql",
+    dialectOptions: buildDialectOptions(),
     logging: process.env.DB_LOGGING === "true" ? console.log : false,
     pool: {
       max: 10,
